@@ -252,19 +252,49 @@ npm run dev
 
 ---
 
-## 🚀 Building for Production
+## 🌐 Deployment to Render.com
 
-To create a production build for the frontend application:
+This repository includes a `render.yaml` Blueprint file for automatic 1-click deployment on Render!
 
-```bash
-cd client
-npm run build
-```
+### Option A: Render Blueprints (Recommended - 1-Click)
 
-This compiles optimized assets into `client/dist/`.
+1. Log into your [Render Dashboard](https://dashboard.render.com).
+2. Click **New +** -> **Blueprint**.
+3. Connect your GitHub repository (`https://github.com/bmaibu/dental-hospital.git`).
+4. Render will automatically detect `render.yaml` and provision both:
+   * **Web Service**: Node.js Backend API
+   * **Static Site**: React Vite Frontend
+5. Click **Apply**. Render will automatically build, deploy, and link both services!
+
+---
+
+### Option B: Manual Setup on Render
+
+#### 1. Deploy Backend Web Service:
+* **Service Type**: Web Service
+* **Name**: `srikanth-dental-server`
+* **Root Directory**: `server`
+* **Build Command**: `npm install`
+* **Start Command**: `npm start`
+* **Environment Variables**:
+  * `NODE_ENV` = `production`
+  * `JWT_SECRET` = `your_secret_key`
+  * `MONGODB_URI` = *(Optional: MongoDB Atlas URI)*
+
+#### 2. Deploy Frontend Static Site:
+* **Service Type**: Static Site
+* **Name**: `srikanth-dental-client`
+* **Root Directory**: `client`
+* **Build Command**: `npm install && npm run build`
+* **Publish Directory**: `dist`
+* **Redirect / Rewrite Rules**:
+  * Source: `/*` -> Destination: `/index.html` (Action: Rewrite)
+* **Environment Variables**:
+  * `VITE_API_URL` = `https://<your-backend-name>.onrender.com/api`
 
 ---
 
 ## 📄 License & Attribution
 
 Developed for **Srikanth Dental Hospital**. All rights reserved.
+

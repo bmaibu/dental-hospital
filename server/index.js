@@ -38,7 +38,19 @@ app.use('/api/gallery', require('./routes/galleryRoutes'));
 app.use('/api/settings', require('./routes/settingRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
 
-// 404 Route
+const path = require('path');
+const fs = require('fs');
+
+const clientDistPath = path.join(__dirname, '../client/dist');
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res, next) => {
+    if (req.originalUrl.startsWith('/api')) return next();
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+}
+
+// 404 Route for API / unmatched routes
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
 });
